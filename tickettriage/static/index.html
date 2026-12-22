@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TicketTriage AI — Support Ticket Triage</title>
+<style>
+  :root{--bg:#0f172a;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--accent:#2563eb;--accent2:#0ea5e9;--line:#e2e8f0;--ok:#16a34a;--warn:#d97706;--bad:#dc2626}
+  *{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,system-ui,Arial,sans-serif;background:linear-gradient(160deg,#0f172a,#1e3a5f);color:var(--ink);min-height:100vh}
+  header{max-width:1180px;margin:0 auto;padding:28px 20px 6px;color:#fff}
+  header h1{margin:0;font-size:30px;letter-spacing:-.5px} header p{color:#cbd5e1;margin:6px 0 0}
+  .badge{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);padding:3px 10px;border-radius:999px;font-size:12px;margin-right:6px}
+  main{max-width:1180px;margin:18px auto 40px;padding:0 20px;display:grid;grid-template-columns:1fr 1.15fr;gap:18px}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .card{background:var(--card);border-radius:14px;padding:20px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+  h2{margin:0 0 14px;font-size:17px} label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px;color:#334155}
+  input,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;font:inherit;font-size:14px}
+  textarea{min-height:130px;resize:vertical} input:focus,textarea:focus{outline:2px solid var(--accent2);border-color:transparent}
+  button{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border:0;border-radius:9px;padding:12px 20px;font-weight:700;cursor:pointer;margin-top:16px;width:100%}
+  button:hover{filter:brightness(1.08)} .samples button{width:auto;background:#eef2ff;color:var(--accent);padding:7px 11px;font-size:12px;margin:6px 6px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:11px}
+  .stat small{color:var(--muted);display:block;font-size:11px;text-transform:uppercase;letter-spacing:.06em}.stat b{font-size:16px}
+  .pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;color:#fff}
+  .low{background:var(--ok)}.medium{background:var(--warn)}.high{background:#ea580c}.critical{background:var(--bad)}
+  pre{white-space:pre-wrap;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px;font-size:13.5px;line-height:1.55}
+  ul{padding-left:18px;margin:8px 0} .muted{color:var(--muted);font-size:13px} .review{color:var(--bad);font-weight:700}.auto{color:var(--ok);font-weight:700}
+  #board{grid-column:1/-1}.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+  .col{background:#f8fafc;border:1px solid var(--line);border-radius:11px;padding:12px;min-height:90px}.col h3{margin:0 0 9px;font-size:13px}
+  .ticket{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:9px;margin-bottom:8px;font-size:13px}
+  footer{max-width:1180px;margin:0 auto;padding:0 20px 30px;color:#94a3b8;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎫 TicketTriage AI</h1>
+  <p>Full-stack support-ticket triage: category, urgency, sentiment, SLA routing, knowledge-base retrieval and a citation-grounded draft reply.</p>
+  <p><span class="badge">Naive Bayes from scratch</span><span class="badge">TF-IDF retrieval</span><span class="badge">No API keys</span><span class="badge" id="health">checking API…</span></p>
+</header>
+<main>
+  <section class="card">
+    <h2>New ticket</h2>
+    <label for="subject">Subject</label>
+    <input id="subject" placeholder="e.g. Charged twice for invoice INV-2041">
+    <label for="body">Message</label>
+    <textarea id="body" placeholder="Describe the customer's problem…"></textarea>
+    <button id="go">Triage ticket →</button>
+    <div class="samples">
+      <button data-s="Charged twice for invoice INV-2041" data-b="I was charged twice on my card and need a refund of the duplicate payment urgently.">Billing sample</button>
+      <button data-s="App crashes on startup" data-b="Critical outage: the service is completely down for all users right now, production is down, escalate immediately.">Outage sample</button>
+      <button data-s="Where is my parcel?" data-b="Tracking shows no movement for five days and delivery is late. No rush at all.">Shipping sample</button>
+    </div>
+    <p class="muted" id="stats">Stats loading…</p>
+  </section>
+  <section class="card">
+    <h2>Triage result</h2>
+    <div id="result"><p class="muted">Submit a ticket to see category, urgency, SLA queue, retrieved KB articles and the grounded draft reply.</p></div>
+  </section>
+  <section class="card" id="board">
+    <h2>Queue board</h2>
+    <div class="cols" id="cols"><p class="muted">Triaged tickets appear here, grouped by routed queue.</p></div>
+  </section>
+</main>
+<footer>TicketTriage AI by Ahmad Faraz Khan · synthetic demo data · extractive draft (not an LLM) · human review flagged for low-confidence or urgent tickets.</footer>
+<script>
+const $=id=>document.getElementById(id), queues={};
+async function refreshStats(){const r=await fetch('/api/stats'),s=await r.json();
+  $('stats').textContent=`Processed ${s.processed} · human-review rate ${(s.human_review_rate*100).toFixed(0)}% · KB articles ${s.kb_articles}`;}
+fetch('/api/health').then(r=>r.json()).then(h=>$('health').textContent='API '+h.status).catch(()=>$('health').textContent='API offline');
+refreshStats();
+document.querySelectorAll('.samples button').forEach(b=>b.onclick=()=>{$('subject').value=b.dataset.s;$('body').value=b.dataset.b;});
+function board(r){(queues[r.queue]=queues[r.queue]||[]).push(r);
+  $('cols').innerHTML=Object.entries(queues).map(([q,items])=>`<div class="col"><h3>${q} (${items.length})</h3>`+
+    items.map(t=>`<div class="ticket"><b>${t.subject||'(no subject)'}</b><br><span class="pill ${t.urgency_band}">${t.urgency_band}</span> ${t.category} · SLA ${t.sla_first_response}</div>`).join('')+'</div>').join('');}
+$('go').onclick=async()=>{
+  const r=await fetch('/api/triage',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({subject:$('subject').value,body:$('body').value})});
+  const d=await r.json();
+  if(!r.ok){$('result').innerHTML=`<p class="review">${d.error}</p>`;return;}
+  $('result').innerHTML=`
+   <div class="grid">
+     <div class="stat"><small>Category</small><b>${d.category}</b><br><span class="muted">${(d.confidence*100).toFixed(1)}% confidence</span></div>
+     <div class="stat"><small>Urgency</small><span class="pill ${d.urgency_band}">${d.urgency_band}</span><br><span class="muted">score ${d.urgency_score}/100</span></div>
+     <div class="stat"><small>Sentiment</small><b>${d.sentiment}</b><br><span class="muted">${d.sentiment_score}</span></div>
+     <div class="stat"><small>Queue</small><b>${d.queue}</b></div>
+     <div class="stat"><small>SLA first response</small><b>${d.sla_first_response}</b></div>
+     <div class="stat"><small>Latency</small><b>${d.latency_ms} ms</b></div>
+   </div>
+   <p class="${d.human_review_required?'review':'auto'}">${d.human_review_required?'⚠ Human review required before sending':'✓ Safe to send after a quick check'}</p>
+   <h3>Retrieved knowledge base</h3>
+   <ul>${d.retrieved_kb.map(k=>`<li><b>[${k.id}]</b> ${k.title} <span class="muted">(${k.category}, score ${k.score})</span></li>`).join('')}</ul>
+   <h3>Draft reply (citation-grounded)</h3><pre></pre>`;
+  document.querySelector('#result pre').textContent=d.draft_reply;
+  board(d); refreshStats();
+};
+</script>
+</body>
+</html>
