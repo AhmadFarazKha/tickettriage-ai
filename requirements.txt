@@ -1,0 +1,3 @@
+# TicketTriage AI app: zero runtime dependencies (pure Python stdlib).
+# Pillow is only needed to regenerate the demo charts via scripts/run_demo.py.
+Pillow>=10

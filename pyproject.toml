@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tickettriage-ai"
+version = "1.0.0"
+description = "Full-stack AI support-ticket triage: from-scratch Naive Bayes category classifier, urgency/sentiment scoring, SLA queue routing, TF-IDF knowledge-base retrieval and citation-grounded draft replies with human-review guardrails. Stdlib http.server backend + vanilla JS frontend, zero runtime dependencies, no API keys."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Ahmad Faraz Khan" }]
+keywords = ["full-stack-ai", "nlp", "rag", "ticket-triage", "naive-bayes", "tf-idf",
+            "customer-support", "python", "human-in-the-loop"]
+# The app itself has zero runtime dependencies (pure stdlib).
+dependencies = []
+
+[project.optional-dependencies]
+demo = ["Pillow>=10"]
+
+[project.scripts]
+tickettriage = "tickettriage.server:main"
+
+[tool.setuptools]
+packages = ["tickettriage"]
+
+[tool.setuptools.package-data]
+tickettriage = ["static/*.html"]
