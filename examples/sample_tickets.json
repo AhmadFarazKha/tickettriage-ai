@@ -1,0 +1,7 @@
+[
+  {"subject": "Charged twice for invoice INV-2041", "body": "I was charged twice on my card and need a refund of the duplicate payment urgently."},
+  {"subject": "App crashes on startup", "body": "Critical outage: the service is completely down for all users right now, production is down, escalate immediately."},
+  {"subject": "Forgot password, cannot log in", "body": "I forgot my password and the reset email never arrives. Please look into this soon."},
+  {"subject": "Where is my parcel?", "body": "Tracking shows no movement for five days and delivery is late. No rush at all."},
+  {"subject": "Question about pricing plans", "body": "What is the difference between the Starter and Growth pricing plans for a small team? Whenever you get a chance."}
+]
