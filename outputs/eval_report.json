@@ -1,0 +1,114 @@
+{
+  "dataset": {
+    "total_tickets": 160,
+    "train": 120,
+    "test": 40,
+    "kb_articles": 20,
+    "synthetic": true,
+    "categories": [
+      "billing",
+      "technical",
+      "account",
+      "shipping",
+      "general"
+    ]
+  },
+  "category_accuracy": 1.0,
+  "category_macro_f1": 1.0,
+  "urgency_band_accuracy": 0.9,
+  "retrieval_recall_at_3": 1.0,
+  "retrieval_queries": 20,
+  "latency_ms_per_ticket_mean": 0.221,
+  "latency_ms_per_ticket_median": 0.209,
+  "human_review_rate": 0.475,
+  "confusion_matrix": {
+    "billing": {
+      "billing": 8,
+      "technical": 0,
+      "account": 0,
+      "shipping": 0,
+      "general": 0
+    },
+    "technical": {
+      "billing": 0,
+      "technical": 8,
+      "account": 0,
+      "shipping": 0,
+      "general": 0
+    },
+    "account": {
+      "billing": 0,
+      "technical": 0,
+      "account": 8,
+      "shipping": 0,
+      "general": 0
+    },
+    "shipping": {
+      "billing": 0,
+      "technical": 0,
+      "account": 0,
+      "shipping": 8,
+      "general": 0
+    },
+    "general": {
+      "billing": 0,
+      "technical": 0,
+      "account": 0,
+      "shipping": 0,
+      "general": 8
+    }
+  },
+  "urgency_true_counts": {
+    "high": 20,
+    "medium": 10,
+    "low": 10
+  },
+  "urgency_pred_counts": {
+    "high": 18,
+    "medium": 9,
+    "low": 12,
+    "critical": 1
+  },
+  "category_test_counts": {
+    "billing": 8,
+    "technical": 8,
+    "account": 8,
+    "shipping": 8,
+    "general": 8
+  },
+  "failure_cases": [
+    {
+      "subject": "Change delivery address for order ORD-7735",
+      "true_category": "shipping",
+      "predicted_category": "shipping",
+      "confidence": 1.0,
+      "true_urgency": "high",
+      "predicted_urgency": "critical"
+    },
+    {
+      "subject": "Suggestion to improve search",
+      "true_category": "general",
+      "predicted_category": "general",
+      "confidence": 1.0,
+      "true_urgency": "medium",
+      "predicted_urgency": "low"
+    },
+    {
+      "subject": "Suggestion to improve search",
+      "true_category": "general",
+      "predicted_category": "general",
+      "confidence": 1.0,
+      "true_urgency": "medium",
+      "predicted_urgency": "low"
+    },
+    {
+      "subject": "Privacy and data export question",
+      "true_category": "general",
+      "predicted_category": "general",
+      "confidence": 1.0,
+      "true_urgency": "high",
+      "predicted_urgency": "medium"
+    }
+  ],
+  "honest_note": "Synthetic template-generated tickets; metrics measure the pipeline on held-out synthetic data, not real customer traffic."
+}

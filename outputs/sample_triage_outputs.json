@@ -1,0 +1,258 @@
+[
+  {
+    "subject": "Charged twice for invoice INV-2041",
+    "category": "billing",
+    "confidence": 1.0,
+    "category_probabilities": {
+      "account": 0.0,
+      "billing": 1.0,
+      "general": 0.0,
+      "shipping": 0.0,
+      "technical": 0.0
+    },
+    "urgency_score": 56,
+    "urgency_band": "high",
+    "urgency_signals": [
+      "urgent",
+      "refund",
+      "charged twice",
+      "duplicate"
+    ],
+    "sentiment": "neutral",
+    "sentiment_score": 0.0,
+    "sla_first_response": "1 hour",
+    "queue": "billing-priority",
+    "retrieved_kb": [
+      {
+        "id": "KB-01",
+        "title": "Request a refund for a duplicate charge",
+        "category": "billing",
+        "score": 0.5599
+      },
+      {
+        "id": "KB-02",
+        "title": "Update your payment method and card",
+        "category": "billing",
+        "score": 0.2556
+      },
+      {
+        "id": "KB-03",
+        "title": "Understand your invoice and taxes",
+        "category": "billing",
+        "score": 0.0762
+      }
+    ],
+    "citations": [
+      "KB-01",
+      "KB-02",
+      "KB-03"
+    ],
+    "draft_reply": "[DRAFT - human review required before sending]\nHello,\n\nThank you for contacting us about \"Charged twice for invoice INV-2041\". Based on our help article \"Request a refund for a duplicate charge\" [KB-01], here is what to do:\n\nIf you were charged twice for the same invoice, open Billing, select the duplicate payment, and choose Request refund. Duplicate charges are refunded to the original payment method within five to ten business days.\n\nIf that does not resolve it, reply to this ticket and a billing specialist will pick it up. (Source: Request a refund for a duplicate charge [KB-01])\n\nBest regards,\nSupport Team",
+    "human_review_required": true,
+    "latency_ms": 0.187
+  },
+  {
+    "subject": "App crashes on startup",
+    "category": "technical",
+    "confidence": 0.9538,
+    "category_probabilities": {
+      "account": 0.0257,
+      "billing": 0.0009,
+      "general": 0.0178,
+      "shipping": 0.0018,
+      "technical": 0.9538
+    },
+    "urgency_score": 100,
+    "urgency_band": "critical",
+    "urgency_signals": [
+      "outage",
+      "completely down",
+      "production is down",
+      "critical",
+      "escalat",
+      "immediat",
+      "all users",
+      "crash"
+    ],
+    "sentiment": "negative",
+    "sentiment_score": -1.0,
+    "sla_first_response": "15 minutes",
+    "queue": "on-call-escalations",
+    "retrieved_kb": [
+      {
+        "id": "KB-05",
+        "title": "Fix app crashes and freezing on startup",
+        "category": "technical",
+        "score": 0.4266
+      },
+      {
+        "id": "KB-04",
+        "title": "Cancel a subscription and stop renewal",
+        "category": "billing",
+        "score": 0.0827
+      },
+      {
+        "id": "KB-20",
+        "title": "Privacy, data export and deletion",
+        "category": "general",
+        "score": 0.0794
+      }
+    ],
+    "citations": [
+      "KB-05",
+      "KB-04",
+      "KB-20"
+    ],
+    "draft_reply": "[DRAFT - human review required before sending]\nHello,\n\nThank you for contacting us about \"App crashes on startup\". Based on our help article \"Fix app crashes and freezing on startup\" [KB-05], here is what to do:\n\nIf the app crashes or freezes on startup, update to the latest version, clear the app cache, and restart the device. If the crash continues, note the error code shown on screen and send the crash log from Settings, then Diagnostics.\n\nIf that does not resolve it, reply to this ticket and a technical specialist will pick it up. (Source: Fix app crashes and freezing on startup [KB-05])\n\nBest regards,\nSupport Team",
+    "human_review_required": true,
+    "latency_ms": 0.167
+  },
+  {
+    "subject": "Forgot password, cannot log in",
+    "category": "account",
+    "confidence": 1.0,
+    "category_probabilities": {
+      "account": 1.0,
+      "billing": 0.0,
+      "general": 0.0,
+      "shipping": 0.0,
+      "technical": 0.0
+    },
+    "urgency_score": 36,
+    "urgency_band": "medium",
+    "urgency_signals": [
+      "cannot log in",
+      "soon"
+    ],
+    "sentiment": "neutral",
+    "sentiment_score": 0.0,
+    "sla_first_response": "4 hours",
+    "queue": "account-standard",
+    "retrieved_kb": [
+      {
+        "id": "KB-09",
+        "title": "Reset a forgotten password",
+        "category": "account",
+        "score": 0.4412
+      },
+      {
+        "id": "KB-11",
+        "title": "Change account email or username",
+        "category": "account",
+        "score": 0.0707
+      },
+      {
+        "id": "KB-20",
+        "title": "Privacy, data export and deletion",
+        "category": "general",
+        "score": 0.057
+      }
+    ],
+    "citations": [
+      "KB-09",
+      "KB-11",
+      "KB-20"
+    ],
+    "draft_reply": "Hello,\n\nThank you for contacting us about \"Forgot password, cannot log in\". Based on our help article \"Reset a forgotten password\" [KB-09], here is what to do:\n\nUse Forgot password on the sign-in page and open the reset link sent to your account email within sixty minutes. If the email does not arrive, check spam and confirm you used the email address registered on the account.\n\nIf that does not resolve it, reply to this ticket and a account specialist will pick it up. (Source: Reset a forgotten password [KB-09])\n\nBest regards,\nSupport Team",
+    "human_review_required": false,
+    "latency_ms": 0.191
+  },
+  {
+    "subject": "Where is my parcel?",
+    "category": "shipping",
+    "confidence": 1.0,
+    "category_probabilities": {
+      "account": 0.0,
+      "billing": 0.0,
+      "general": 0.0,
+      "shipping": 1.0,
+      "technical": 0.0
+    },
+    "urgency_score": 0,
+    "urgency_band": "low",
+    "urgency_signals": [
+      "no rush"
+    ],
+    "sentiment": "negative",
+    "sentiment_score": -1.0,
+    "sla_first_response": "1 business day",
+    "queue": "shipping-standard",
+    "retrieved_kb": [
+      {
+        "id": "KB-13",
+        "title": "Track a shipment and delivery status",
+        "category": "shipping",
+        "score": 0.5134
+      },
+      {
+        "id": "KB-16",
+        "title": "Returns, exchanges and return labels",
+        "category": "shipping",
+        "score": 0.0843
+      },
+      {
+        "id": "KB-15",
+        "title": "Change delivery address before dispatch",
+        "category": "shipping",
+        "score": 0.083
+      }
+    ],
+    "citations": [
+      "KB-13",
+      "KB-16",
+      "KB-15"
+    ],
+    "draft_reply": "Hello,\n\nThank you for contacting us about \"Where is my parcel?\". Based on our help article \"Track a shipment and delivery status\" [KB-13], here is what to do:\n\nTrack your order from Orders, then Track shipment, using the tracking number in the dispatch email. Carrier scans can lag by a day.\n\nIf that does not resolve it, reply to this ticket and a shipping specialist will pick it up. (Source: Track a shipment and delivery status [KB-13])\n\nBest regards,\nSupport Team",
+    "human_review_required": false,
+    "latency_ms": 0.154
+  },
+  {
+    "subject": "Question about pricing plans",
+    "category": "general",
+    "confidence": 1.0,
+    "category_probabilities": {
+      "account": 0.0,
+      "billing": 0.0,
+      "general": 1.0,
+      "shipping": 0.0,
+      "technical": 0.0
+    },
+    "urgency_score": 0,
+    "urgency_band": "low",
+    "urgency_signals": [
+      "whenever"
+    ],
+    "sentiment": "neutral",
+    "sentiment_score": 0.0,
+    "sla_first_response": "1 business day",
+    "queue": "general-standard",
+    "retrieved_kb": [
+      {
+        "id": "KB-19",
+        "title": "Pricing plans compared",
+        "category": "general",
+        "score": 0.5312
+      },
+      {
+        "id": "KB-04",
+        "title": "Cancel a subscription and stop renewal",
+        "category": "billing",
+        "score": 0.0688
+      },
+      {
+        "id": "KB-03",
+        "title": "Understand your invoice and taxes",
+        "category": "billing",
+        "score": 0.0656
+      }
+    ],
+    "citations": [
+      "KB-19",
+      "KB-04",
+      "KB-03"
+    ],
+    "draft_reply": "Hello,\n\nThank you for contacting us about \"Question about pricing plans\". Based on our help article \"Pricing plans compared\" [KB-19], here is what to do:\n\nThe Starter plan covers small teams, Growth adds automation and reporting, and Enterprise adds SSO, audit logs and a dedicated manager. Annual billing saves twenty percent.\n\nIf that does not resolve it, reply to this ticket and a general specialist will pick it up. (Source: Pricing plans compared [KB-19])\n\nBest regards,\nSupport Team",
+    "human_review_required": false,
+    "latency_ms": 0.182
+  }
+]
